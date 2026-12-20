@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ace Customs: X-Ray Vision — Contraband &amp; Black Market</title>
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js" async></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <!-- TOP HEADER -->
+    <div id="topBar">
+      <div class="pill"><span class="cyan-dot"></span><span id="hudDay">DAY 1 · FREEPORT</span></div>
+      <div class="bar-right">
+        <div class="pill gold" id="hudCash">$12,000</div>
+        <div class="pill" id="hudRep">REP 100</div>
+        <button class="icon-btn" id="btnMute">🔊</button>
+      </div>
+    </div>
+
+    <!-- MAIN COUNTER VIEWPORT -->
+    <div id="viewport">
+      <img id="bgCounter" src="assets/img/bg_counter_main.webp" alt="Customs Counter" />
+
+      <!-- PASSENGER PORTRAIT ZONE -->
+      <div id="paxZone">
+        <img id="paxImg" src="assets/img/pax_tycoon_calm.webp" alt="Passenger" />
+        <div id="paxHud">
+          <div class="pax-name" id="paxName">Victor Chen · VIP</div>
+          <div class="pax-bpm" id="paxBpm">❤ 72 BPM</div>
+        </div>
+        <div id="declBubble">"Just ceramic art samples and business attire."</div>
+      </div>
+
+      <!-- BRIEFCASE DUAL-LAYER X-RAY ZONE -->
+      <div id="caseZone">
+        <div id="caseWrap">
+          <img id="caseOuter" src="assets/img/case_alu_outer.webp" alt="Briefcase Outer" />
+          <!-- Clipped X-Ray Reveal Layer -->
+          <div id="xrayReveal">
+            <img id="caseXray" src="assets/img/case_alu_xray.webp" alt="X-Ray Frame" />
+            <img id="hiddenItemImg" src="assets/img/item_wafer.webp" alt="Hidden Contraband" />
+          </div>
+          <!-- Draggable / Hoverable X-Ray Reticle -->
+          <div id="xrayLens">
+            <div class="lens-cross"></div>
+            <div class="lens-tag" id="lensTag">DRAG TO SCAN</div>
+          </div>
+        </div>
+        <div id="batteryWrap">
+          <span class="bat-label">⚡ X-RAY BATTERY</span>
+          <div class="bat-track"><div id="batFill"></div></div>
+          <span id="batPct">100%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM ACTION DESK -->
+    <div id="desk">
+      <div id="statusLog">Drag across the briefcase to scan with X-Ray. Watch passenger heart rate!</div>
+      <div class="util-row">
+        <button class="util-btn" id="btnSlam">💥 SLAM DESK</button>
+        <button class="util-btn" id="btnPulse">⚡ +6s PULSE (AD)</button>
+        <button class="util-btn" id="btnMarket">📈 MARKET</button>
+        <button class="util-btn" id="btnMuseum">🏆 VAULT (<span id="vaultCount">0</span>)</button>
+      </div>
+      <div class="act-row">
+        <button class="act-btn act-pass" id="btnPass">✅ CLEAR PASS</button>
+        <button class="act-btn act-bribe hidden" id="btnBribe">💼 TAKE BRIBE</button>
+        <button class="act-btn act-seize" id="btnSeize">🔒 SEIZE &amp; CUT</button>
+      </div>
+    </div>
+
+    <!-- TITLE OVERLAY -->
+    <div id="titleOverlay" class="overlay">
+      <div class="card-box">
+        <div class="kicker">NEW HARBOR INTERNATIONAL CUSTOMS</div>
+        <h1>ACE CUSTOMS:<br/><span>X-RAY VISION</span></h1>
+        <p class="sub">Scan high-security cases, read passenger micro-expressions, confiscate contraband &amp; play the black market.</p>
+        <div class="rule-list">
+          <div>🔍 <b>Drag the cyan X-Ray lens</b> over each suitcase before battery drains to lock hidden contraband.</div>
+          <div>💥 <b>Slam Desk</b> to spike smugglers' heart rate and squeeze bigger hush checks—beware undercover Inspectors!</div>
+          <div>💎 <b>Seize 12 ultra-rare relics + 3 hilarious meme items</b>, display them in your Vault for passive income, or sell on 3× market surges.</div>
+        </div>
+        <button class="btn-main" id="btnStart">▶ START INSPECTION SHIFT</button>
+      </div>
+    </div>
+
+    <!-- REVEAL / MODAL -->
+    <div id="modalOverlay" class="overlay hidden">
+      <div class="card-box">
+        <div class="modal-top">
+          <span id="modalKicker">SEIZED CONTRABAND</span>
+          <button class="close-btn" id="btnModalClose">✕</button>
+        </div>
+        <img id="modalImg" class="reveal-img hidden" alt="Item" />
+        <h2 id="modalTitle">---</h2>
+        <div id="modalBody" class="modal-body"></div>
+        <div id="modalBtns" class="modal-btns"></div>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
