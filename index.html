@@ -8,7 +8,27 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="stage">
+  <div id="ambientBg" aria-hidden="true"></div>
+  <div id="cinemaShell">
+    <aside class="side-wing side-left" aria-label="Customs Briefing">
+      <div class="wing-kicker">NEW HARBOR CUSTOMS · TERMINAL 04</div>
+      <div class="wing-title">INSPECTOR BRIEFING</div>
+      <div class="wing-card">
+        <div class="wing-card-h">DETECTION PROTOCOL</div>
+        <ul>
+          <li><b>Dual-Layer X-Ray:</b> Hold &amp; drag across suitcases before battery drains to lock hidden contraband.</li>
+          <li><b>Heart-Rate Tells:</b> Watch BPM jump above <b>105+</b> when you hit <b>Slam Desk</b>!</li>
+          <li><b>Bribe Trap:</b> Smugglers offer gilded checks — beware undercover <b>Internal Affairs Inspectors</b>!</li>
+          <li><b>Vault &amp; Market:</b> Display MYTHIC relics for daily tickets or liquidate on <b>3× surges</b>.</li>
+        </ul>
+      </div>
+      <div class="wing-card wing-gold">
+        <div class="wing-card-h">💎 RARITY TIERS</div>
+        <p><b>COMMON</b> → <b>RARE</b> → <b>EPIC</b> → <b>MYTHIC ($1.5M+)</b> plus <b>3 Secret Meme Relics</b>!</p>
+      </div>
+    </aside>
+
+    <div id="stage">
     <!-- TOP HEADER -->
     <div id="topBar">
       <div class="pill"><span class="cyan-dot"></span><span id="hudDay">DAY 1 · FREEPORT</span></div>
@@ -100,7 +120,51 @@
         <div id="modalBtns" class="modal-btns"></div>
       </div>
     </div>
-  </div>
+    </div><!-- /#stage -->
+
+    <aside class="side-wing side-right" aria-label="Desktop Hotkeys">
+      <div class="wing-kicker">SCANNER DECK · PC / MOBILE</div>
+      <div class="wing-title">DESKTOP CONTROLS</div>
+      <div class="wing-card">
+        <div class="hotkey-grid">
+          <div><kbd>Drag</kbd> Move X-Ray Lens</div>
+          <div><kbd>S</kbd> Slam Steel Desk</div>
+          <div><kbd>P</kbd> +6s Overclock Pulse</div>
+          <div><kbd>B</kbd> Black Market Ticker</div>
+          <div><kbd>V</kbd> Private Museum Vault</div>
+          <div><kbd>Q</kbd> Clear &amp; Pass</div>
+          <div><kbd>E</kbd> Seize &amp; Cut Open</div>
+          <div><kbd>M</kbd> Toggle Audio</div>
+          <div><kbd>Esc</kbd> Close Modal</div>
+        </div>
+      </div>
+      <div class="wing-card">
+        <div class="wing-card-h">PRO TIP</div>
+        <p>Upgrade your <b>Battery</b>, <b>Lead Penetration</b>, and <b>Lie Detector</b> from the Market panel to unlock Private Jet &amp; Darknet VIP ports.</p>
+      </div>
+    </aside>
+  </div><!-- /#cinemaShell -->
   <script src="game.js"></script>
+  <script>
+    (function () {
+      document.addEventListener('keydown', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        const k = e.key.toLowerCase();
+        if (k === 'escape') {
+          const cb = document.getElementById('btnModalClose');
+          const ov = document.getElementById('modalOverlay');
+          if (cb && ov && !ov.classList.contains('hidden')) cb.click();
+          return;
+        }
+        const openOverlay = document.querySelector('.overlay:not(.hidden)');
+        if (openOverlay && k !== 'm') return;
+        const map = { 's':'btnSlam', 'p':'btnPulse', 'b':'btnMarket', 'v':'btnMuseum', 'q':'btnPass', 'e':'btnSeize', 'm':'btnMute' };
+        if (map[k]) {
+          const el = document.getElementById(map[k]);
+          if (el && !el.disabled && !el.classList.contains('hidden')) el.click();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
